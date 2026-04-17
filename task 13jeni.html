@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Even & Odd Checker</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background-color: #f4f4f4;
+        }
+        .box {
+            background: white;
+            padding: 20px;
+            margin: 50px auto;
+            width: 300px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+        input, button {
+            margin: 5px;
+            padding: 8px;
+        }
+        button {
+            cursor: pointer;
+        }
+        #output {
+            margin-top: 15px;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Even & Odd Checker</h2>
+
+    <input type="number" id="num" placeholder="Enter limit"><br>
+
+    <button onclick="checkNumbers('all')">All</button>
+    <button onclick="checkNumbers('even')">Even</button>
+    <button onclick="checkNumbers('odd')">Odd</button>
+    <button onclick="clearOutput()">Clear</button>
+
+    <p id="output"></p>
+</div>
+
+<script>
+function checkNumbers(type) {
+    let limit = document.getElementById("num").value;
+    let result = "";
+
+    if (limit === "" || limit <= 0) {
+        result = "⚠️ Please enter a valid number!";
+    } else {
+        for (let i = 1; i <= limit; i++) {
+
+            if (type === "all") {
+                result += i + (i % 2 === 0 ? " is Even<br>" : " is Odd<br>");
+            }
+
+            else if (type === "even" && i % 2 === 0) {
+                result += i + " is Even<br>";
+            }
+
+            else if (type === "odd" && i % 2 !== 0) {
+                result += i + " is Odd<br>";
+            }
+        }
+    }
+
+    document.getElementById("output").innerHTML = result;
+}
+
+function clearOutput() {
+    document.getElementById("output").innerHTML = "";
+    document.getElementById("num").value = "";
+}
+</script>
+
+</body>
+</html>
